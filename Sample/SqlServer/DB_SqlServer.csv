@@ -1,0 +1,12 @@
+﻿COMMAND, "DB_SqlServer", "RESULT"
+; SQL Server (TDS) 工場 MES 連携・UPSERT 検証
+,PARAM, PROFILE, Text, "接続プロファイル", "Profile_SqlServer"
+,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
+,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
+,SEQUENCE, 020, Db_Begin, "default", "ReadCommitted"
+,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "B5:E5", "B6:E6", "ON"
+,SEQUENCE, 040, Db_Commit, "default"
+,SEQUENCE, 050, Db_SelectToRange, "SELECT TOP 10 [serial_no], ISNULL([volt_measured], 0) FROM [qc_inspections]", "A10"
+,SEQUENCE, 060, Db_SyncQueue, "$PROFILE$", "20"
+,SEQUENCE, 070, Db_Close, "default"
+,SEQUENCE, 080, Exit
