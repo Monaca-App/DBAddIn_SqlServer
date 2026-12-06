@@ -1,0 +1,10 @@
+TITLE, "SQL Server 拡張特化 ネイティブ SQL サンプル (T-SQL / ストアド)"
+; SQL Server 固有の @@VERSION および sp_spaceused を直接送信
+COMMAND, "SQLSERVER_NATIVE_DIAG"
+,PARAM, "PROFILE_NAME"
+,SEQUENCE, 010, Param_Set, "PROFILE_NAME", "MES_SqlServer"
+,SEQUENCE, 020, Db_Open, "$PROFILE_NAME$"
+,SEQUENCE, 030, Db_NativeSql, "sqlserver", "SELECT @@VERSION AS server_version;", "Scalar"
+,SEQUENCE, 040, Db_NativeSql, "sqlserver", "EXEC sp_spaceused 'qc_inspections';", "Query"
+,SEQUENCE, 050, Db_Close
+,SEQUENCE, 060, Exit
