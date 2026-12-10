@@ -1,7 +1,13 @@
-ï»¿COMMAND, "DB_SqlServer", "RESULT"
-; SQL Server (TDS) å·¥å ´ MES é€£æºãƒ»UPSERT æ¤œè¨¼
-,PARAM, PROFILE, Text, "æ¥ç¶šãƒ—ãƒ­ãƒ•ã‚¡ã‚¤ãƒ«", "MES_SqlServer_Prod"
-,PARAM, SN, Text, "ã‚·ãƒªã‚¢ãƒ«ç•ªå·", "SN-20261204-0001"
+; ==============================================================================
+; DB Macro Script: DB_SqlServer
+; ¶¬AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
+COMMAND, "DB_SqlServer", "RESULT"
+; SQL Server (TDS) Hê MES ˜AŒgEUPSERT ŒŸØ
+,PARAM, PROFILE, Text, "Ú‘±ƒvƒƒtƒ@ƒCƒ‹", "MES_SqlServer_Prod"
+,PARAM, SN, Text, "ƒVƒŠƒAƒ‹”Ô†", "SN-20261204-0001"
+
 ,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
 ,SEQUENCE, 020, Db_Begin, "default", "ReadCommitted"
 ,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "Sheet1!B5:E5", "Sheet1!B6:E6", "ON"

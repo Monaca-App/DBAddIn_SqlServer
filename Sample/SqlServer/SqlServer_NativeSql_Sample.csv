@@ -1,7 +1,13 @@
+; ==============================================================================
+; DB Macro Script: SqlServer_NativeSql_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
 TITLE, "SQL Server 拡張特化 ネイティブ SQL サンプル (T-SQL / ストアド)"
 ; SQL Server 固有の @@VERSION および sp_spaceused を直接送信
 COMMAND, "SQLSERVER_NATIVE_DIAG"
 ,PARAM, PROFILE_NAME, Text, "接続プロファイル名", "MES_SqlServer_Prod"
+
 ,SEQUENCE, 010, Db_Open, "$PROFILE_NAME$"
 ,SEQUENCE, 020, Db_NativeSql, "sqlserver", "SELECT @@VERSION AS server_version;", "Scalar"
 ,SEQUENCE, 030, Db_NativeSql, "sqlserver", "EXEC sp_spaceused 'qc_inspections';", "Query"
