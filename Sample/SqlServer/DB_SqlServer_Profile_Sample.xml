@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- ====================================================================== -->
+<!-- DBAddIn 接続プロファイル サンプル: Microsoft SQL Server (DbAnalysis.SqlServer) -->
+<!-- 形式: DpapiProfileStore 標準 XML (EncryptedSecret は空文字で配布) -->
+<!-- 利用方法: DB.exe のプロパティ設定画面でパスワードを入力し DPAPI 暗号化保存してください -->
+<!-- ====================================================================== -->
+<DbProfiles>
+  <!-- 1. 書き込み・登録用プロファイル (Read-Only OFF) -->
+  <Profile Name="MES_SqlServer_Prod" ProviderId="sqlserver" HostOrPath="db-mes-01.factory.local" Port="1433" DatabaseName="FactoryMES" UserName="mes_writer" EncryptedSecret="" IsReadOnly="false" EnableAuditHash="true" EnableOfflineQueue="true" />
+  <!-- 2. 閲覧専用プロファイル (Read-Only ガード ON: 誤更新・誤削除を物理ブロック) -->
+  <Profile Name="MES_SqlServer_ReadOnly" ProviderId="sqlserver" HostOrPath="db-mes-01.factory.local" Port="1433" DatabaseName="FactoryMES" UserName="mes_reader" EncryptedSecret="" IsReadOnly="true" EnableAuditHash="false" EnableOfflineQueue="false" />
+</DbProfiles>
